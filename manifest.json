@@ -1,0 +1,16 @@
+{
+  "name": "みるトレ - 目のトレーニングゲーム",
+  "short_name": "みるトレ",
+  "description": "脳の「見る力」をきたえる4つのミニゲーム＋目やすみ習慣づけ",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eef2ff",
+  "theme_color": "#6366f1",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
