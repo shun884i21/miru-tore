@@ -1,7 +1,7 @@
 // みるトレ — 本体（画面遷移・記録・XP/レベル・目やすみ）
 (function () {
   const KEY = 'mirutore-v1';
-  const ORDER = ['gabor', 'saccade', 'pursuit', 'peripheral'];
+  const ORDER = ['gabor', 'saccade', 'pursuit', 'peripheral', 'dynamic', 'flash', 'search', 'nearfar'];
   const STAGES = [
     { min: 1, e: '🥚', n: 'たまご' },
     { min: 2, e: '🐣', n: 'ぴよ' },
@@ -209,6 +209,7 @@
       panel: $('#panel'),
       setHud: t => { $('#hud').textContent = t; },
       ok: sndOk,
+      cue: () => { beep(1040, 0.14, 'square', 0.1); if (navigator.vibrate) navigator.vibrate(90); },
       bad: sndBad,
       finish: onFinish
     }, opt);

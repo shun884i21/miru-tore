@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=1.1">
+<link rel="stylesheet" href="style.css?v=1.2">
 </head>
 <body>
 <main id="app">
@@ -97,6 +97,10 @@
         <li>🔢 <b>すうじダッシュ</b> — 視線をすばやくジャンプさせる力（跳躍性眼球運動）</li>
         <li>🐟 <b>おさかなウォッチ</b> — 動くものをなめらかに目で追う力（追従性眼球運動）</li>
         <li>🍎 <b>はしっこキャッチ</b> — 中心を見たまま、まわりに気づく力（周辺視野）</li>
+        <li>🏃 <b>うごくCキャッチ</b> — 動くものをすばやく見きわめる力（動体視力）</li>
+        <li>⚡ <b>ぱっと見メモリー</b> — 一瞬でたくさんの情報をとらえる力（瞬間視）</li>
+        <li>🔍 <b>にてる字さがし</b> — そっくりな形を見分けて、さがす力（視覚探索）</li>
+        <li>🔭 <b>とおちかスイッチ</b> — 遠く↔近くのピントの切りかえ練習。遠くを見る時間は目の休けいにもなるよ</li>
       </ul>
       <h3>正直なはなし（大事！）</h3>
       <ul>
@@ -145,7 +149,7 @@
         <span class="set-txt"><b>データのリセット</b><small>きろくをぜんぶ消します</small></span>
         <button id="btn-reset" class="btn-reset">リセット</button>
       </div>
-      <p class="tiny-note">みるトレ v1.1<br>記録はこのスマホの中だけに保存されます</p>
+      <p class="tiny-note">みるトレ v1.2<br>記録はこのスマホの中だけに保存されます</p>
     </div>
   </section>
 
@@ -163,7 +167,7 @@
     <div class="ob-slide" data-i="1" hidden>
       <div class="ob-emoji">🎮🦉</div>
       <h2>あそびかた</h2>
-      <p>1回やく1分のミニゲームが4つ。<br>おわったら<b>20秒の「目やすみ」</b>で遠くを見よう。<br>つづけるとフクロウが育つよ！</p>
+      <p>1回やく1分のミニゲームが8つ。<br>おわったら<b>20秒の「目やすみ」</b>で遠くを見よう。<br>つづけるとフクロウが育つよ！</p>
     </div>
     <div class="ob-slide" data-i="2" hidden>
       <div class="ob-emoji">🤙</div>
@@ -178,10 +182,15 @@
 
 <div id="toast" hidden></div>
 
-<script src="js/gabor.js?v=1.1"></script>
-<script src="js/saccade.js?v=1.1"></script>
-<script src="js/pursuit.js?v=1.1"></script>
-<script src="js/peripheral.js?v=1.1"></script>
-<script src="js/app.js?v=1.1"></script>
+<script src="js/gabor.js?v=1.2"></script>
+<script src="js/saccade.js?v=1.2"></script>
+<script src="js/pursuit.js?v=1.2"></script>
+<script src="js/peripheral.js?v=1.2"></script>
+<script src="js/shared.js?v=1.2"></script>
+<script src="js/dynamic.js?v=1.2"></script>
+<script src="js/flash.js?v=1.2"></script>
+<script src="js/search.js?v=1.2"></script>
+<script src="js/nearfar.js?v=1.2"></script>
+<script src="js/app.js?v=1.2"></script>
 </body>
 </html>

@@ -172,3 +172,48 @@ button { font-family:inherit; border:none; cursor:pointer; }
 
 #toast { position:fixed; left:50%; bottom:90px; transform:translateX(-50%); background:#1e293b; color:#fff; font-weight:700; font-size:14px; padding:10px 20px; border-radius:999px; z-index:60; animation:toastin .25s ease-out; white-space:nowrap; }
 @keyframes toastin { from{opacity:0; transform:translateX(-50%) translateY(10px)} to{opacity:1; transform:translateX(-50%) translateY(0)} }
+
+/* ---- 共通: 方向パッド・○×表示 ---- */
+.dir-pad { display:grid; grid-template-areas:". u ." "l c r" ". d ."; grid-template-columns:repeat(3,1fr); gap:6px; max-width:300px; margin:0 auto; transition:opacity .15s; }
+.dir-pad button { height:48px; border-radius:14px; background:#fff; font-size:24px; font-weight:800; color:#4338ca; box-shadow:0 3px 10px rgba(30,41,59,.12); }
+.dir-pad button:active { transform:scale(.93); background:#e0e7ff; }
+.dir-pad.off { opacity:.35; pointer-events:none; }
+.dir-hint { display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; color:#64748b; text-align:center; line-height:1.3; }
+.mark { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; gap:4px; pointer-events:none; z-index:5; animation:markpop .7s ease-out forwards; }
+.mark span { font-size:64px; line-height:1; }
+.mark small { font-size:15px; font-weight:800; color:#1e293b; background:#fff; border-radius:999px; padding:4px 12px; box-shadow:0 2px 8px rgba(30,41,59,.15); white-space:nowrap; }
+@keyframes markpop { 0%{opacity:0; transform:translate(-50%,-50%) scale(.5)} 20%{opacity:1; transform:translate(-50%,-50%) scale(1.05)} 80%{opacity:1; transform:translate(-50%,-50%) scale(1)} 100%{opacity:0; transform:translate(-50%,-50%) scale(1)} }
+
+/* うごくCキャッチ */
+.track { position:absolute; inset:0; overflow:hidden; background:repeating-linear-gradient(180deg,#f0f9ff 0 56px,#e0f2fe 56px 112px); }
+.mover { position:absolute; left:0; top:0; line-height:0; will-change:transform; }
+
+/* ぱっと見メモリー */
+.flash-box { position:absolute; inset:0; background:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; }
+.flash-disp { width:100%; min-height:70px; display:flex; align-items:center; justify-content:space-between; padding:0 12px; font-weight:800; color:#0f172a; font-variant-numeric:tabular-nums; }
+.flash-disp.center { justify-content:center; }
+.flash-disp.prompt { font-size:18px; color:#64748b; }
+.flash-slots { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; padding:0 8px; }
+.flash-slots i { font-style:normal; width:30px; min-height:42px; text-align:center; font-size:28px; font-weight:800; color:#4338ca; border-bottom:3px solid #c7d2fe; }
+.numpad { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+.numpad button { height:46px; border-radius:14px; background:#fff; font-size:22px; font-weight:800; color:#1e293b; box-shadow:0 3px 10px rgba(30,41,59,.12); }
+.numpad button:active { transform:scale(.94); background:#e0e7ff; }
+.numpad button.sub { font-size:14px; color:#64748b; }
+.numpad button.blank { visibility:hidden; }
+
+/* にてる字さがし */
+.search-wrap { position:absolute; inset:0; background:#fff; display:flex; align-items:center; justify-content:center; }
+.search-grid { display:grid; }
+.search-grid button { font-size:inherit; background:none; border-radius:10px; font-weight:700; color:#1e293b; line-height:1; display:flex; align-items:center; justify-content:center; }
+.search-grid button.hit { background:#bbf7d0; }
+.search-grid button.ng { background:#fecaca; animation:shake .3s; }
+.find-bar { display:flex; align-items:center; justify-content:center; gap:14px; background:#fff; border-radius:16px; padding:8px; font-size:14px; font-weight:800; color:#64748b; box-shadow:0 3px 10px rgba(30,41,59,.08); }
+.find-bar b { min-width:48px; text-align:center; font-size:34px; color:#4338ca; }
+
+/* とおちかスイッチ */
+.nf-box { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; text-align:center; padding:20px; }
+.nf-box.far { background:linear-gradient(180deg,#134e4a,#0f766e); color:#ecfeff; }
+.nf-box.near { background:#fff; }
+.nf-far-emoji { font-size:64px; }
+.nf-far-text { font-size:26px; font-weight:800; }
+.nf-far-sub { font-size:13px; opacity:.85; }
