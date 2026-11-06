@@ -303,8 +303,16 @@
   // ---- せってい ----
   function renderSettings() {
     $('#set-sound').checked = S.settings.sound;
-    $('#set-limit').value = String(S.settings.limitMin);
+    markLimit();
     show('settings');
+  }
+
+  function markLimit() {
+    document.querySelectorAll('#set-limit button').forEach(b => {
+      const on = Number(b.dataset.v) === S.settings.limitMin;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-checked', String(on));
+    });
   }
 
   // ---- イベント ----
@@ -317,7 +325,13 @@
   $('#btn-break').addEventListener('click', startBreak);
   $('#btn-skip').addEventListener('click', () => { clearInterval(breakTimer); openGame(cur); });
   $('#set-sound').addEventListener('change', e => { S.settings.sound = e.target.checked; save(); });
-  $('#set-limit').addEventListener('change', e => { S.settings.limitMin = Number(e.target.value); save(); });
+  $('#set-limit').addEventListener('click', e => {
+    const b = e.target.closest('button[data-v]');
+    if (!b) return;
+    S.settings.limitMin = Number(b.dataset.v);
+    save();
+    markLimit();
+  });
   $('#btn-reset').addEventListener('click', () => {
     if (confirm('きろく（XP・ベスト・れんぞく日数）をぜんぶ消します。いい？')) {
       S = JSON.parse(JSON.stringify(DEF));

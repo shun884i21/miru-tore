@@ -1,4 +1,4 @@
-const CACHE = 'mirutore-v1';
+const CACHE = 'mirutore-v2';
 const ASSETS = [
   './', './index.html', './style.css', './manifest.json',
   './js/app.js', './js/gabor.js', './js/saccade.js', './js/pursuit.js', './js/peripheral.js',
@@ -27,7 +27,7 @@ self.addEventListener('fetch', e => {
       }
       return res;
     }).catch(() =>
-      caches.match(e.request).then(m => m || caches.match('./index.html'))
+      caches.match(e.request, { ignoreSearch: true }).then(m => m || caches.match('./index.html'))
     )
   );
 });

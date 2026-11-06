@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=1.1">
 </head>
 <body>
 <main id="app">
@@ -121,20 +121,31 @@
       <button id="btn-set-back" class="icon-btn">←</button>
       <div class="bar-title">⚙️ せってい</div><div></div>
     </header>
-    <div class="doc">
-      <label class="set-row">🔊 おと
-        <input type="checkbox" id="set-sound" class="toggle">
-      </label>
-      <label class="set-row">⏱ 1日のプレイ上限
-        <select id="set-limit">
-          <option value="5">5分</option>
-          <option value="10">10分（おすすめ）</option>
-          <option value="15">15分</option>
-          <option value="0">なし</option>
-        </select>
-      </label>
-      <button id="btn-reset" class="btn danger">データをぜんぶリセット</button>
-      <p class="tiny-note">みるトレ v1.0 — 記録はこのスマホの中だけに保存されます</p>
+    <div class="settings">
+      <div class="set-card">
+        <label class="set-row" for="set-sound">
+          <span class="set-ic">🔊</span>
+          <span class="set-txt"><b>おと</b><small>ゲーム中の効果音</small></span>
+          <input type="checkbox" id="set-sound" class="switch" role="switch">
+        </label>
+        <div class="set-row col">
+          <div class="set-head">
+            <span class="set-ic">⏱</span>
+            <span class="set-txt"><b>1日のプレイ上限</b><small>おすすめは10分</small></span>
+          </div>
+          <div class="seg" id="set-limit" role="radiogroup" aria-label="1日のプレイ上限">
+            <button role="radio" data-v="5">5分</button>
+            <button role="radio" data-v="10">10分</button>
+            <button role="radio" data-v="15">15分</button>
+            <button role="radio" data-v="0">なし</button>
+          </div>
+        </div>
+      </div>
+      <div class="set-card danger-zone">
+        <span class="set-txt"><b>データのリセット</b><small>きろくをぜんぶ消します</small></span>
+        <button id="btn-reset" class="btn-reset">リセット</button>
+      </div>
+      <p class="tiny-note">みるトレ v1.1<br>記録はこのスマホの中だけに保存されます</p>
     </div>
   </section>
 
@@ -167,10 +178,10 @@
 
 <div id="toast" hidden></div>
 
-<script src="js/gabor.js"></script>
-<script src="js/saccade.js"></script>
-<script src="js/pursuit.js"></script>
-<script src="js/peripheral.js"></script>
-<script src="js/app.js"></script>
+<script src="js/gabor.js?v=1.1"></script>
+<script src="js/saccade.js?v=1.1"></script>
+<script src="js/pursuit.js?v=1.1"></script>
+<script src="js/peripheral.js?v=1.1"></script>
+<script src="js/app.js?v=1.1"></script>
 </body>
 </html>
