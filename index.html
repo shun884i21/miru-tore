@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=1.2">
+<link rel="stylesheet" href="style.css?v=1.3">
 </head>
 <body>
 <main id="app">
@@ -20,30 +20,55 @@
   <section id="scr-home" class="screen">
     <header class="home-head">
       <div class="app-name">みるトレ <span class="eye">👁️</span></div>
-      <button class="icon-btn" id="btn-settings" aria-label="せってい">⚙️</button>
+      <div class="head-btns">
+        <button class="icon-btn" id="btn-album" aria-label="あつめたもの">🏆</button>
+        <button class="icon-btn" id="btn-settings" aria-label="せってい">⚙️</button>
+      </div>
     </header>
 
-    <div class="mascot-card">
+    <div id="hero" class="hero day">
+      <div id="speech" class="speech"></div>
       <div id="mascot" class="mascot">🥚</div>
-      <div class="mascot-info">
+      <div class="hero-info">
         <div class="mascot-top"><span id="mascot-name" class="mascot-name">たまご</span><span id="lv" class="lv-chip">Lv.1</span></div>
         <div class="xpbar"><i id="xpfill"></i></div>
-        <div id="xpnote" class="xpnote">つぎのレベルまで 100XP</div>
+        <div id="xpnote" class="xpnote"></div>
       </div>
     </div>
 
-    <div class="stat-row">
-      <div class="stat"><b id="st-streak">0日</b><span>れんぞく🔥</span></div>
-      <div class="stat"><b id="st-today">0分</b><span>きょうのプレイ</span></div>
-      <div class="stat"><b id="st-breaks">0回</b><span>目やすみ👀</span></div>
+    <div class="week-card">
+      <div class="streak"><b>🔥<span id="st-streak">0</span></b><small>日れんぞく</small></div>
+      <div id="week" class="week"></div>
+    </div>
+
+    <div class="mission-card">
+      <div class="ms-head"><h2>きょうのミッション</h2><span id="st-today" class="ms-time"></span></div>
+      <div class="ms-prog"><div class="xpbar"><i id="ms-bar"></i></div><span id="ms-count">0/4</span><span id="ms-chest" class="ms-chest">🎁</span></div>
+      <div id="missions" class="missions"></div>
+      <button id="btn-go" class="btn primary go"></button>
     </div>
 
     <div id="limit-banner" class="limit-banner" hidden>きょうの分はおしまい🌙<br>目をやすめてね。またあした！</div>
 
-    <div id="cards" class="cards"></div>
+    <div class="list-head"><h2>ぜんぶのゲーム</h2><span id="star-total" class="star-total"></span></div>
+    <div id="cards"></div>
 
     <button id="btn-about" class="link-btn">📖 あそびかた・ちゅうい（おうちの人も読んでね）</button>
     <p class="tiny-note">⚠️ 画面から30cm以上はなして、明るいへやであそぼう</p>
+  </section>
+
+  <!-- あつめたもの -->
+  <section id="scr-album" class="screen">
+    <header class="gamebar">
+      <button id="btn-album-back" class="icon-btn" aria-label="もどる">←</button>
+      <div class="bar-title">🏆 あつめたもの</div>
+    </header>
+    <div class="doc">
+      <h3>そだちかた</h3>
+      <div id="evo" class="evos"></div>
+      <h3>バッジ <span id="badge-count" class="ms-time"></span></h3>
+      <div id="badges" class="bdgs"></div>
+    </div>
   </section>
 
   <!-- ゲーム中 -->
@@ -62,13 +87,17 @@
     <div class="card result-card">
       <div id="res-emoji" class="res-emoji">🌀</div>
       <h2 id="res-title">けっか</h2>
-      <div id="res-new" class="badge badge-new" hidden>🏆 じこベスト更新！</div>
-      <div id="res-lvup" class="badge badge-lvup" hidden>🎉 レベルアップ！</div>
+      <div id="res-stars" class="gc-stars huge"></div>
+      <div id="res-goal" class="goal"></div>
+      <div id="res-tags" class="res-tags"></div>
       <dl id="res-lines" class="res-lines"></dl>
       <div id="res-xp" class="res-xp">+0 XP</div>
-      <button id="btn-break" class="btn primary">👀 目やすみ20秒 → もういちど</button>
-      <button id="btn-res-home" class="btn ghost">ホームへ</button>
-      <p class="tiny-note">おわったら遠くを見て目をやすめてね🌳</p>
+      <div class="xpbar"><i id="res-bar"></i></div>
+      <button id="btn-break" class="btn primary">🌳 目やすみ20秒で +20XP</button>
+      <div class="btn-row">
+        <button id="res-again" class="btn ghost">🔁 もういちど</button>
+        <button id="btn-res-home" class="btn ghost">🏠 ホーム</button>
+      </div>
     </div>
   </section>
 
@@ -97,6 +126,10 @@
         <li>🔢 <b>すうじダッシュ</b> — 視線をすばやくジャンプさせる力（跳躍性眼球運動）</li>
         <li>🐟 <b>おさかなウォッチ</b> — 動くものをなめらかに目で追う力（追従性眼球運動）</li>
         <li>🍎 <b>はしっこキャッチ</b> — 中心を見たまま、まわりに気づく力（周辺視野）</li>
+        <li>📏 <b>ズレみっけ</b> — ほんのわずかな線のズレに気づく力（副尺視力）</li>
+        <li>🧵 <b>せんたどり</b> — からまった線を、目だけでていねいにたどる力</li>
+        <li>🌌 <b>ほしのながれ</b> — バラバラの動きの中から、全体の動きをつかむ力（運動知覚）</li>
+        <li>🛸 <b>UFOをおえ！</b> — いくつものものを同時に目で追いつづける力（複数追跡）</li>
         <li>🏃 <b>うごくCキャッチ</b> — 動くものをすばやく見きわめる力（動体視力）</li>
         <li>⚡ <b>ぱっと見メモリー</b> — 一瞬でたくさんの情報をとらえる力（瞬間視）</li>
         <li>🔍 <b>にてる字さがし</b> — そっくりな形を見分けて、さがす力（視覚探索）</li>
@@ -149,7 +182,7 @@
         <span class="set-txt"><b>データのリセット</b><small>きろくをぜんぶ消します</small></span>
         <button id="btn-reset" class="btn-reset">リセット</button>
       </div>
-      <p class="tiny-note">みるトレ v1.2<br>記録はこのスマホの中だけに保存されます</p>
+      <p class="tiny-note">みるトレ v1.3<br>記録はこのスマホの中だけに保存されます</p>
     </div>
   </section>
 
@@ -167,7 +200,7 @@
     <div class="ob-slide" data-i="1" hidden>
       <div class="ob-emoji">🎮🦉</div>
       <h2>あそびかた</h2>
-      <p>1回やく1分のミニゲームが8つ。<br>おわったら<b>20秒の「目やすみ」</b>で遠くを見よう。<br>つづけるとフクロウが育つよ！</p>
+      <p>1回やく1分のミニゲームが12こ。<br>おわったら<b>20秒の「目やすみ」</b>で遠くを見よう。<br>つづけるとフクロウが育つよ！</p>
     </div>
     <div class="ob-slide" data-i="2" hidden>
       <div class="ob-emoji">🤙</div>
@@ -182,15 +215,20 @@
 
 <div id="toast" hidden></div>
 
-<script src="js/gabor.js?v=1.2"></script>
-<script src="js/saccade.js?v=1.2"></script>
-<script src="js/pursuit.js?v=1.2"></script>
-<script src="js/peripheral.js?v=1.2"></script>
-<script src="js/shared.js?v=1.2"></script>
-<script src="js/dynamic.js?v=1.2"></script>
-<script src="js/flash.js?v=1.2"></script>
-<script src="js/search.js?v=1.2"></script>
-<script src="js/nearfar.js?v=1.2"></script>
-<script src="js/app.js?v=1.2"></script>
+<script src="js/gabor.js?v=1.3"></script>
+<script src="js/saccade.js?v=1.3"></script>
+<script src="js/pursuit.js?v=1.3"></script>
+<script src="js/peripheral.js?v=1.3"></script>
+<script src="js/shared.js?v=1.3"></script>
+<script src="js/dynamic.js?v=1.3"></script>
+<script src="js/flash.js?v=1.3"></script>
+<script src="js/search.js?v=1.3"></script>
+<script src="js/nearfar.js?v=1.3"></script>
+<script src="js/vernier.js?v=1.3"></script>
+<script src="js/trace.js?v=1.3"></script>
+<script src="js/motion.js?v=1.3"></script>
+<script src="js/ufo.js?v=1.3"></script>
+<script src="js/rewards.js?v=1.3"></script>
+<script src="js/app.js?v=1.3"></script>
 </body>
 </html>

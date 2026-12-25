@@ -1,8 +1,9 @@
-const CACHE = 'mirutore-v3';
+const CACHE = 'mirutore-v4';
 const ASSETS = [
   './', './index.html', './style.css', './manifest.json',
   './js/app.js', './js/gabor.js', './js/saccade.js', './js/pursuit.js', './js/peripheral.js',
   './js/shared.js', './js/dynamic.js', './js/flash.js', './js/search.js', './js/nearfar.js',
+  './js/vernier.js', './js/trace.js', './js/motion.js', './js/ufo.js', './js/rewards.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'
 ];
 

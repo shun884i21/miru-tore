@@ -28,17 +28,17 @@
   let ctx = null, timer = null, ended = true;
   let next, miss, count, t0;
 
-  function place(n, W, H) {
-    const d = 58, margin = 6;
+  function place(n, W, H, d) {
+    const margin = 6;
     const pts = [];
-    let minDist = 72;
+    let minDist = d * 1.24;
     for (let i = 0; i < n; i++) {
       let p = null;
       for (let tries = 0; tries < 300; tries++) {
         const x = margin + Math.random() * (W - d - margin * 2);
         const y = margin + Math.random() * (H - d - margin * 2);
         if (pts.every(q => Math.hypot(q.x - x, q.y - y) >= minDist)) { p = { x, y }; break; }
-        if (tries % 60 === 59) minDist = Math.max(60, minDist - 3);
+        if (tries % 60 === 59) minDist = Math.max(d * 1.03, minDist - 3);
       }
       pts.push(p || { x: margin + Math.random() * (W - d - margin * 2), y: margin + Math.random() * (H - d - margin * 2) });
     }
@@ -48,12 +48,15 @@
   function build() {
     const W = ctx.stage.clientWidth || 320;
     const H = ctx.stage.clientHeight || 420;
-    const pts = place(count, W, H);
+    const d = Math.round(Math.max(38, Math.min(58, Math.sqrt(W * H / count) * 0.6)));
+    const pts = place(count, W, H, d);
     ctx.stage.innerHTML = '';
     for (let i = 0; i < count; i++) {
       const b = document.createElement('button');
       b.className = 'num-bubble';
       b.textContent = i + 1;
+      b.style.width = b.style.height = d + 'px';
+      b.style.fontSize = Math.round(d * 0.38) + 'px';
       b.style.left = pts[i].x + 'px';
       b.style.top = pts[i].y + 'px';
       b.style.background = COLORS[i % COLORS.length];

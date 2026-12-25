@@ -26,6 +26,8 @@
 
   function loop() {
     if (ended) return;
+    W = ctx.stage.clientWidth || 320; // 画面を回転しても枠内を泳ぐように毎回測る
+    H = ctx.stage.clientHeight || 420;
     const t = (Date.now() - t0) / 1000;
     const w = 0.55 + 0.06 * Math.floor(t / 10); // 10秒ごとにスピードアップ
     const ax = (W - 66) / 2, ay = (H - 76) / 2;
@@ -104,8 +106,6 @@
     }, 250);
     ctx.setHud(`⏱${G.duration}　🎯0`);
 
-    W = ctx.stage.clientWidth || 320;
-    H = ctx.stage.clientHeight || 420;
     loop();
     scheduleChange();
     G._state = () => active; // 動作検証用

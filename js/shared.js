@@ -13,7 +13,7 @@
       `<path d="M ${p(th + h)} A 2 2 0 1 1 ${p(th - h)}" fill="none" stroke="${color || '#0f172a'}" stroke-width="1"/></svg>`;
   };
 
-  window.dirPad = function (onPick) {
+  window.dirPad = function (onPick, question) {
     const pad = document.createElement('div');
     pad.className = 'dir-pad';
     [[3, 'u'], [2, 'l'], [0, 'r'], [1, 'd']].forEach(([d, area]) => {
@@ -28,7 +28,7 @@
     const hint = document.createElement('span');
     hint.className = 'dir-hint';
     hint.style.gridArea = 'c';
-    hint.textContent = 'すき間は どっち？';
+    hint.textContent = question || 'すき間は どっち？';
     pad.appendChild(hint);
     return pad;
   };

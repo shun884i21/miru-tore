@@ -54,7 +54,9 @@
 
     const wrap = document.createElement('div');
     wrap.className = 'gabor-grid';
-    wrap.style.gridTemplateColumns = `repeat(${cols},1fr)`;
+    const W = ctx.stage.clientWidth || 320, H = ctx.stage.clientHeight || 420;
+    const cell = Math.floor(Math.min(190, (W - 28 - 10 * (cols - 1)) / cols, (H - 28 - 10 * (rows - 1)) / rows));
+    wrap.style.gridTemplateColumns = `repeat(${cols},${cell}px)`;
     for (let i = 0; i < n; i++) {
       const cv = document.createElement('canvas');
       cv.className = 'gabor-patch';
