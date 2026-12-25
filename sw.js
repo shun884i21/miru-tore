@@ -1,4 +1,4 @@
-const CACHE = 'mirutore-v4';
+const CACHE = 'mirutore-v5';
 const ASSETS = [
   './', './index.html', './style.css', './manifest.json',
   './js/app.js', './js/gabor.js', './js/saccade.js', './js/pursuit.js', './js/peripheral.js',

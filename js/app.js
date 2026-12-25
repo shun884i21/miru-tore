@@ -222,7 +222,7 @@
     $('#week').innerHTML = [6, 5, 4, 3, 2, 1, 0].map(n => {
       const d = new Date(); d.setDate(d.getDate() - n);
       const on = S.days[dstr(d)];
-      return `<div class="wd${on ? ' on' : ''}${n ? '' : ' now'}"><b>${on ? '👁️' : ''}</b><span>${n ? wd[d.getDay()] : 'きょう'}</span></div>`;
+      return `<div class="wd${on ? ' on' : ''}${n ? '' : ' now'}"><b>${on ? '👁️' : ''}</b><span>${n ? wd[d.getDay()] : '今日'}</span></div>`;
     }).join('');
     $('#st-streak').textContent = streakNow();
 
